@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buletin Sorot (BS) — Bedah Polemik Dana APBN & Kontrak RANS</title>
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #ffffff;
+      --surface-alt: #efede6;
+      --ink: #171717;
+      --muted: #57534e;
+      --line: #dedad0;
+      --accent: #0f4c5c;
+      --accent-soft: #e6f0f2;
+      --warn: #9a3412;
+      --warn-soft: #ffedd5;
+      --ok: #166534;
+      --ok-soft: #dcfce7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    header.top {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 3.2vw, 2.1rem);
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .switcher {
+      display: inline-flex;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+    }
+
+    .switcher button {
+      border: 0;
+      background: transparent;
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .switcher button.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    .meta-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    section.view {
+      display: none;
+    }
+
+    section.view.active {
+      display: block;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+
+    .kpi-val {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 6px 0 4px;
+      color: var(--ink);
+    }
+
+    .kpi-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--surface-alt);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .pill.hoaks {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .pill.klarifikasi {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .pill.etika {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .essay h2 {
+      font-size: 1.3rem;
+      margin: 24px 0 10px;
+      line-height: 1.3;
+    }
+
+    .essay h2:first-child {
+      margin-top: 0;
+    }
+
+    .essay p {
+      margin: 0 0 14px;
+      font-size: 1rem;
+    }
+
+    blockquote {
+      margin: 16px 0;
+      padding: 12px 16px;
+      border-left: 4px solid var(--accent);
+      background: var(--surface-alt);
+      border-radius: 0 8px 8px 0;
+      color: var(--ink);
+    }
+
+    .progress-wrap {
+      position: sticky;
+      top: 0;
+      height: 4px;
+      background: transparent;
+      z-index: 20;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.12s linear;
+    }
+
+    @media (max-width: 640px) {
+      th:nth-child(4), td:nth-child(4) {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+  <div class="wrap">
+    <header class="top">
+      <div class="badge-row">
+        <span class="badge">Buletin Sorot (BS)</span>
+        <span class="badge warn">Ekonomi Publik & Narasi Medsos</span>
+        <span class="badge">Edisi Desember 2026</span>
+      </div>
+      <h1>Bedah Polemik Dana APBN & Kontrak RANS: Memilah Angka Mentah, Biaya Produksi, dan Batas Kepatutan</h1>
+      <p class="subtitle">
+        Sorotan publik soal aliran dana negara ke PT Rans Entertainment Indonesia Tbk membesar setelah angka kontrak kementerian dan BUMN ramai dikutip—lalu mendapat bantahan dan rincian struktur biaya dalam konferensi pers 13 Desember 2026.
+      </p>
+      <div class="toolbar">
+        <div class="switcher" role="tablist" aria-label="Mode tampilan">
+          <button type="button" id="btnDashboard" class="active" onclick="switchView('dashboard')">Versi Dashboard</button>
+          <button type="button" id="btnTulisan" onclick="switchView('tulisan')">Versi Tulisan</button>
+        </div>
+        <div class="meta-note">Periode sorotan: Nov–Des 2026 • Fokus: Bedah angka & etika publik</div>
+      </div>
+    </header>
+
+    <!-- VERSI DASHBOARD -->
+    <section id="viewDashboard" class="view active">
+      <div class="kpi-grid">
+        <div class="card">
+          <div class="kpi-label">Pekerjaan 2 Kementerian (2024–2026)</div>
+          <div class="kpi-val">± Rp14,7 Miliar</div>
+          <div class="kpi-sub">KKP (3 titik: Rote, Karawang, Natuna) & Kebudayaan (1 pekerjaan); laba kotor disebut ±Rp3,2 M (22%)</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Akumulasi Pemda/BUMN (2019–Sep 2026)</div>
+          <div class="kpi-val">Rp324,8 Miliar</div>
+          <div class="kpi-sub">14,7% dari total pendapatan RANS; 20 klien instansi/BUMN vs 1.481 klien swasta (85,3%)</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Porsi Setelah Menjabat UKP</div>
+          <div class="kpi-val">± Rp10,8 Miliar</div>
+          <div class="kpi-sub">Dari paket Rp14,7 M, porsi KKP pasca-Oktober 2024 disebut ±Rp10,8 M; sisa ±Rp3,9 M (Kemendikbud) sebelum menjabat</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Klaim Output & Jangkauan</div>
+          <div class="kpi-val">> 150 Output</div>
+          <div class="kpi-sub">Meliputi produksi lapangan, kru, logistik, event, serta capaian tayangan/kunjungan yang diklaim tim</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 8px; font-size:1.1rem;">Matriks Narasi Beredar vs. Penjelasan & Titik Kritis</h2>
+        <p style="margin:0 0 12px; color:var(--muted); font-size:0.9rem;">
+          Gunakan filter untuk memilah potongan narasi yang menyederhanakan angka, bantahan pihak perusahaan, dan celah pengawasan publik.
+        </p>
+        <div class="filter-bar">
+          <button type="button" class="filter-btn active" onclick="filterRows('all', this)">Semua (5)</button>
+          <button type="button" class="filter-btn" onclick="filterRows('hoaks', this)">Potongan Narasi / Angka Mentah</button>
+          <button type="button" class="filter-btn" onclick="filterRows('klarifikasi', this)">Klarifikasi & Struktur Biaya</button>
+          <button type="button" class="filter-btn" onclick="filterRows('etika', this)">Isu Etika & Kepatutan</button>
+        </div>
+        <table id="narasiTable">
+          <thead>
+            <tr>
+              <th>Topik Sorotan</th>
+              <th>Kategori</th>
+              <th>Ringkasan Poin</th>
+              <th>Catatan Analitis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-cat="hoaks">
+              <td><strong>Instastory Rp500 Juta / Detik</strong></td>
+              <td><span class="pill hoaks">Angka Mentah</span></td>
+              <td>Narasi yang menyamakan nilai kontrak besar seolah tarif unggahan singkat per detik.</td>
+              <td>Nilai kontrak mencakup paket produksi dan rangkaian kegiatan, bukan tarif per detik.</td>
+            </tr>
+            <tr data-cat="hoaks">
+              <td><strong>Rp324,8 Miliar = Dana Masuk Sejak Menjabat</strong></td>
+              <td><span class="pill hoaks">Angka Mentah</span></td>
+              <td>Angka akumulasi tujuh tahun (2019–Sep 2026) berpotensi dibaca seolah seluruhnya terjadi setelah Oktober 2024.</td>
+              <td>Perlu dipisah mana yang berjalan sebelum dan sesudah penunjukan Utusan Khusus Presiden.</td>
+            </tr>
+            <tr data-cat="klarifikasi">
+              <td><strong>Struktur Biaya & Margin Kotor</strong></td>
+              <td><span class="pill klarifikasi">Klarifikasi</span></td>
+              <td>Pihak RANS menyebut kontrak Rp14,7 M mencakup kru, perjalanan, logistik, event, serta menghasilkan >150 output dengan laba kotor ~22% (±Rp3,2 M).</td>
+              <td>Omzet bruto proyek berbeda jauh dari laba bersih yang masuk ke saku pribadi.</td>
+            </tr>
+            <tr data-cat="klarifikasi">
+              <td><strong>Komposisi Klien Swasta vs. Pemerintah/BUMN</strong></td>
+              <td><span class="pill klarifikasi">Klarifikasi</span></td>
+              <td>Dari 1.501 klien (2019–Sep 2026), 20 berasal dari instansi/BUMN (14,7% pendapatan) dan 1.481 dari swasta (85,3%).</td>
+              <td>Menunjukkan basis bisnis utama tetap swasta, meski porsi nominatif instansi tetap besar secara rupiah.</td>
+            </tr>
+            <tr data-cat="etika">
+              <td><strong>Benturan Kepentingan & Keadilan Akses</strong></td>
+              <td><span class="pill etika">Etika Publik</span></td>
+              <td>Muncul pertanyaan soal kepatutan saat pendiri perusahaan memegang jabatan publik, serta seruan agar kontrak pemerintah/BUMN terbuka adil bagi vendor lain.</td>
+              <td>Kepatuhan prosedur administratif perlu berjalan seiring transparansi dan kepatutan etis.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VERSI TULISAN -->
+    <section id="viewTulisan" class="view essay">
+      <div class="card">
+        <h2>Ketika Angka Belasan Miliar Bertemu Emosi Linimasa</h2>
+        <p>
+          Di media sosial, angka besar selalu punya daya ledak yang jauh lebih cepat daripada penjelasan teknis. Begitu kata "APBN", "influencer", dan "miliaran rupiah" bertemu dalam satu kalimat, publik langsung menarik garis lurus: uang negara mengalir ke kantong figur publik.
+        </p>
+        <p>
+          Dalam polemik yang melibatkan PT Rans Entertainment Indonesia Tbk dan Raffi Ahmad, perdebatan sebenarnya pecah di dua lapisan yang sering dicampuradukkan. Lapisan pertama adalah <strong>cara membaca angka</strong>. Lapisan kedua adalah <strong>soal kepatutan dan benturan kepentingan</strong> ketika figur usaha berada di lingkar jabatan publik.
+        </p>
+
+        <h2>Omzet Kontrak Bukan Uang Bersih di Saku</h2>
+        <p>
+          Dalam klarifikasi resmi pada pertengahan Desember 2026, pihak RANS mengurai bahwa pekerjaan dengan dua kementerian—yakni Kementerian Kelautan dan Perikanan (KKP) serta kementerian bidang kebudayaan—bernilai sekitar Rp14,7 miliar. Dari angka tersebut, bagian yang disebut berjalan setelah Raffi Ahmad menjabat Utusan Khusus Presiden pada Oktober 2024 berada di kisaran Rp10,8 miliar, sementara porsi sekitar Rp3,9 miliar dikaitkan dengan kontrak yang diteken sebelum menjabat.
+        </p>
+        <blockquote>
+          Kesalahan paling umum di linimasa adalah membaca nilai kontrak proyek sebagai keuntungan pribadi bersih, lalu membaginya secara serampangan menjadi "harga per unggahan" atau "per detik".
+        </blockquote>
+        <p>
+          Dalam industri produksi konten dan kampanye lapangan, nilai kontrak menanggung biaya nyata: kru, produksi, perjalanan antardaerah, logistik, hingga penyelenggaraan kegiatan. Margin kotor yang disebut sekitar 22% (sekitar Rp3,2 miliar dari paket Rp14,7 miliar) tentu masih harus menanggung beban operasional perusahaan dan pajak. Memahami perbedaan antara <em>nilai kontrak bruto</em> dan <em>keuntungan bersih</em> membuat diskusi jauh lebih jernih.
+        </p>
+
+        <h2>Rentang Waktu dan Batas Kepatutan Jabatan</h2>
+        <p>
+          Di sisi lain, publik juga menyoroti angka akumulasi kerja sama RANS dengan kementerian dan BUMN sejak 2019 hingga September 2026 yang mencapai Rp324,8 miliar (14,7% dari total pendapatan, dengan 85,3% datang dari klien swasta). Karena rentangnya membentang sejak sebelum jabatan publik diemban hingga masa menjabat, wajar bila muncul tuntutan kejelasan linimasa kontrak dan mekanisme pengadaannya.
+        </p>
+        <p>
+          Di sinilah titik temu yang paling relevan untuk dibaca pembaca: prosedur pengadaan yang sah secara administrasi dan penjelasan struktur biaya tetap perlu berdampingan dengan standar kepatutan publik serta keterbukaan akses bagi pelaku usaha lain. Angka boleh sudah dibeberkan, tetapi kewaspadaan publik terhadap benturan kepentingan adalah bagian sehat dari demokrasi dan tata kelola anggaran.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function switchView(mode) {
+      const dash = document.getElementById("viewDashboard");
+      const essay = document.getElementById("viewTulisan");
+      const btnDash = document.getElementById("btnDashboard");
+      const btnEssay = document.getElementById("btnTulisan");
+
+      if (mode === "tulisan") {
+        dash.classList.remove("active");
+        essay.classList.add("active");
+        btnDash.classList.remove("active");
+        btnEssay.classList.add("active");
+      } else {
+        essay.classList.remove("active");
+        dash.classList.add("active");
+        btnEssay.classList.remove("active");
+        btnDash.classList.add("active");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function filterRows(cat, btn) {
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      document.querySelectorAll("#narasiTable tbody tr").forEach((row) => {
+        if (cat === "all" || row.getAttribute("data-cat") === cat) {
+          row.style.display = "";
+        } else {
+          row.style.display = "none";
+        }
+      });
+    }
+
+    window.addEventListener("scroll", () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      document.getElementById("progressBar").style.width = Math.min(100, Math.max(0, scrolled)) + "%";
+    });
+  </script>
+</body>
+</html>
